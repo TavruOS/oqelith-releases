@@ -1,22 +1,23 @@
 # Oqelith — local desktop AI assistant
 
-Oqelith provides on-device answers, optional desktop context, reviewed desktop actions and local voice input/output. Ask opens from the application menu or with Meta+Shift+A on Plasma.
+Oqelith provides on-device answers, optional desktop context, reviewed desktop actions and local voice input/output. Open Ask from the application menu or with Meta+Shift+A on Plasma.
 
-This repository distributes compiled desktop packages, checksums and release notes.
+## Install
 
-## Downloads
+Download the [complete v0.3.0 Debian package](https://github.com/TavruOS/oqelith-releases/releases/download/v0.3.0/oqelith-desktop_0.3.0%2Bgit20261229.c28a912-5bundle2_amd64.deb) and [its checksum](https://github.com/TavruOS/oqelith-releases/releases/download/v0.3.0/SHA256SUMS-bundle2). The bundled package is about **1.34 GB** and targets **Debian 13 amd64 with Plasma X11 or native Wayland**.
 
-Get the [v0.3.0 desktop preview](https://github.com/TavruOS/oqelith-releases/releases/tag/v0.3.0). Follow the [tested clean-install guide](INSTALL.md) for package verification, model downloads, Whisper and Piper setup, and X11/Wayland checks. The voice instructions include Piper's required `pathvalidate` dependency.
+It includes the default chat and transcription models, llama.cpp CPU runtime, Whisper, Piper and an English voice. APT installs the system libraries and complete audio stack automatically. **No separate model downloads, pip environment, engine installation or voice configuration is required.** Chat and voice work offline after installation.
 
-Verify `SHA256SUMS` before installing the Debian package with APT.
-
-The tested platform is Debian 13 amd64 with Plasma X11 and native Wayland. The package requires glibc 2.39+ and CPython 3.12 or 3.13. It includes the client, CPU inference runtime, desktop integration and compiled voice helper. Supply local chat/Whisper weights and separately configure Whisper and Piper/voice prerequisites.
+Follow the [installation guide](INSTALL.md) to verify the checksum, then install:
 
 ```sh
-sudo apt install ./oqelith-desktop_0.3.0+git20261229.c28a912-4public1_amd64.deb
-systemctl --user enable --now sharedai.service
+sudo apt install ./oqelith-desktop_0.3.0+git20261229.c28a912-5bundle2_amd64.deb
 ```
 
-After upgrading, close Ask and restart `sharedai.service` before reopening it. A fresh desktop login may be needed to register the shortcut. Review transcripts and exact action cards before approval.
+Log out and back in to activate the installed audio services and register the shortcut. The ordinary-user model service starts when needed. Review transcripts and exact action cards before approval.
 
-Packages are unsigned. Checksums detect accidental corruption but do not authenticate the publisher. Obtain downloads from this release page. Installation is manual; signing and automatic updates are not provided.
+The [release page](https://github.com/TavruOS/oqelith-releases/releases/tag/v0.3.0) includes checksums, notes and the earlier lightweight package. Choose **-5bundle2** for the complete installation.
+
+This repository distributes packages, models, checksums and public instructions. Component licenses, model cards and required third-party source accompany the package. Oqelith's implementation repository remains private.
+
+Packages are unsigned. Checksums detect corruption but do not authenticate the publisher. Installation is manual; automatic updates are not provided.
