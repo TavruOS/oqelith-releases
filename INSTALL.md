@@ -1,4 +1,54 @@
-# Install Oqelith v0.4.0 on Debian 13
+# Install Oqelith
+
+## Native packages — v0.4.1
+
+Download the package for your operating system and `SHA256SUMS` from the
+[v0.4.1 release](https://github.com/TavruOS/oqelith-releases/releases/tag/v0.4.1).
+These packages target x86_64 CPU inference on the listed desktop combinations:
+
+| System | Package |
+| --- | --- |
+| Fedora 45 / KDE Plasma Wayland | `oqelith-desktop-0.4.1-0.1.fc45.x86_64.rpm` |
+| FreeBSD 15.1 / KDE Plasma X11 | `oqelith-desktop-0.4.1.pkg` |
+| OpenIndiana Hipster 20261107 / MATE X11 | `oqelith-desktop-0.4.1.p5p` |
+
+Compare the package digest with SHA256SUMS using `sha256sum` on Fedora,
+`sha256` on FreeBSD, or `digest -a sha256` on OpenIndiana. Continue only
+when it matches. Packages are unsigned; obtain both files from this release.
+
+Run the matching install command as administrator, using sudo or a root shell:
+
+```sh
+# Fedora
+dnf install ./oqelith-desktop-0.4.1-0.1.fc45.x86_64.rpm
+# FreeBSD
+pkg install ./oqelith-desktop-0.4.1.pkg
+# OpenIndiana
+pkg install --accept -g ./oqelith-desktop-0.4.1.p5p desktop/oqelith
+```
+
+The packages contain the chat and transcription models, inference runtime and
+Whisper. The OS package manager installs remaining dependencies, including the
+native Python interpreter and eSpeak NG/eSpeak speech provider. No compiler, pip
+setup or separate model download is required. Allow room for the approximately
+1.25 GB download, installed models/runtime and OS dependencies.
+
+After installation, log out and back in, then launch Ask as your desktop user.
+Use Meta+Shift+A to open/restore it; FreeBSD KDE uses Meta+Ctrl+Shift+A to preserve
+its existing activity shortcut. MATE uses a desktop-login X11 helper. The shortcut
+never activates the microphone.
+
+Choose Talk, speak, then Finish. Review the transcript before asking. Read aloud
+plays a reply through the native speech provider. Enable desktop context when
+needed and approve each exact proposed action separately. Leaving/minimizing
+the window cancels pending approval and recording. After an upgrade, close Ask
+and restart any running per-user Oqelith service, or use a fresh login.
+
+These packages passed installed VM checks with real models and virtual audio.
+Physical audio hardware, GPU inference and other desktops/releases remain
+unqualified. Model answers and speech recognition can be wrong.
+
+## Debian package — v0.4.0
 
 The **bundled desktop package** includes the default chat model, Whisper
 transcription model, llama.cpp runtime, Whisper engine, Piper and an English
