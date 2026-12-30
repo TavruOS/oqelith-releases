@@ -1,23 +1,40 @@
 # Oqelith — local desktop AI assistant
 
-Oqelith provides on-device answers, optional desktop context, reviewed desktop actions and local voice input/output. Open Ask from the application menu or with Meta+Shift+A on Plasma.
+Oqelith provides on-device answers, Debian and Tavru help, optional desktop context,
+reviewed desktop actions and local voice input/output. Open Ask from the application
+menu or with Meta+Shift+A on Plasma. The rounded glass window has translucent surfaces;
+native backdrop blur is available on Plasma Wayland when its blur effect is enabled.
 
 ## Install
 
-Download the [complete v0.3.0 Debian package](https://github.com/TavruOS/oqelith-releases/releases/download/v0.3.0/oqelith-desktop_0.3.0%2Bgit20261229.c28a912-5bundle2_amd64.deb) and [its checksum](https://github.com/TavruOS/oqelith-releases/releases/download/v0.3.0/SHA256SUMS-bundle2). The bundled package is about **1.34 GB** and targets **Debian 13 amd64 with Plasma X11 or native Wayland**.
+Download the [v0.4.0 Debian package](https://github.com/TavruOS/oqelith-releases/releases/download/v0.4.0/oqelith-desktop_0.4.0-1_amd64.deb)
+and [checksums](https://github.com/TavruOS/oqelith-releases/releases/download/v0.4.0/SHA256SUMS).
+The bundled package is about **1.34 GB** and targets **Debian 13 amd64 with Plasma X11 or Wayland**.
 
-It includes the default chat and transcription models, llama.cpp CPU runtime, Whisper, Piper and an English voice. APT installs the system libraries and complete audio stack automatically. **No separate model downloads, pip environment, engine installation or voice configuration is required.** Chat and voice work offline after installation.
+It includes default chat and transcription models, the CPU inference runtime, Whisper,
+Piper and an English voice. APT installs system libraries and the audio stack.
+**No separate model downloads, pip environment, engine installation or voice configuration
+is required for Ask.** Chat and voice work locally after installation.
 
-Follow the [installation guide](INSTALL.md) to verify the checksum, then install:
+Follow the [installation guide](INSTALL.md) to verify checksums and install. Log out
+and back in after first installation for audio services and shortcut registration.
+The ordinary-user runtime starts when Ask needs it. Review transcripts and exact
+cards before approving a desktop action. Help skills give advice only.
 
-```sh
-sudo apt install ./oqelith-desktop_0.3.0+git20261229.c28a912-5bundle2_amd64.deb
-```
+## Developer SDK
 
-Log out and back in to activate the installed audio services and register the shortcut. The ordinary-user model service starts when needed. Review transcripts and exact action cards before approval.
+Use the same installed runtime from Python or Rust:
 
-The [release page](https://github.com/TavruOS/oqelith-releases/releases/tag/v0.3.0) includes checksums, notes and the earlier lightweight package. Choose **-5bundle2** for the complete installation.
+- [Complete SDK bundle with source, examples and Python wheel](https://github.com/TavruOS/oqelith-releases/releases/download/v0.4.0/oqelith-sdk-0.4.0.tar.gz)
+- [Python wheel](https://github.com/TavruOS/oqelith-releases/releases/download/v0.4.0/oqelith_sdk-0.4.0-py3-none-any.whl)
+- [Rust client crate](https://github.com/TavruOS/oqelith-releases/releases/download/v0.4.0/oqelith-sdk-0.4.0.crate)
 
-This repository distributes packages, models, checksums and public instructions. Component licenses, model cards and required third-party source accompany the package. Oqelith's implementation repository remains private.
+See the [SDK guide](SDK.md) for installation, model discovery, chat, streaming,
+embeddings and cancellation. The initial public SDK targets Linux Unix sockets.
+SDK client source is MIT licensed; the daemon and desktop implementation remain private.
 
-Packages are unsigned. Checksums detect corruption but do not authenticate the publisher. Installation is manual; automatic updates are not provided.
+The [release page](https://github.com/TavruOS/oqelith-releases/releases/tag/v0.4.0)
+contains release notes and checksums. Component licenses, model cards and required
+third-party source accompany the Debian package. Packages are unsigned; obtain
+both packages and checksums from this official release channel. Automatic desktop
+updates are not provided.
