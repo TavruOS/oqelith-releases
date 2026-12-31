@@ -44,9 +44,9 @@ needed and approve each exact proposed action separately. Leaving/minimizing
 the window cancels pending approval and recording. After an upgrade, close Ask
 and restart any running per-user Oqelith service, or use a fresh login.
 
-These packages passed installed VM checks with real models and virtual audio.
+This preview targets local CPU inference and the listed desktop combinations.
 Physical audio hardware, GPU inference and other desktops/releases remain
-unqualified. Model answers and speech recognition can be wrong.
+outside the preview scope. Model answers and speech recognition can be wrong.
 
 ## Debian package — v0.4.0
 
@@ -115,5 +115,5 @@ bundle with setup instructions and examples. SDK clients use the same per-user
 runtime and local models. The public SDK client source is MIT licensed; the
 daemon and desktop implementation remain private.
 
-Testing covers CPU inference and virtual audio under Plasma on Debian 13;
-physical audio and other desktop compositors need separate testing.
+This package targets CPU inference under Plasma on Debian 13;
+physical audio and other desktop compositors remain outside its scope.
